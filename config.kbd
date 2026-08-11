@@ -1,0 +1,43 @@
+(defcfg
+  input  (low-level-hook)
+  output (send-event-sink)
+  fallthrough true)
+
+(defsrc
+  ;; Row 1: 14 keys
+  esc  1    2    3    4    5    6    7    8    9    0    -    =    bspc
+  ;; Row 2: 14 keys
+  tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
+  ;; Row 3: 13 keys
+  caps a    s    d    f    g    h    j    k    l    ;    '    ret
+  ;; Row 4: 12 keys
+  lsft z    x    c    v    b    n    m    ,    .    /    rsft
+  ;; Row 5: 6 keys
+  lctl lmet lalt           spc            ralt rctl)
+
+(defalias
+  cap-esc-nav (tap-hold-next-release 200 esc (layer-toggle nav)))
+
+(deflayer base
+  ;; Row 1
+  esc  1    2    3    4    5    6    7    8    9    0    -    =    bspc
+  ;; Row 2
+  tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
+  ;; Row 3 (Caps replaced with alias)
+  @cap-esc-nav a    s    d    f    g    h    j    k    l    ;    '    ret
+  ;; Row 4
+  lsft z    x    c    v    b    n    m    ,    .    /    rsft
+  ;; Row 5
+  lctl lmet lalt           spc            ralt rctl)
+
+(deflayer nav
+  ;; Row 1: All pass-through (_)
+  _    _    _    _    _    _    _    _    _    _    _    _    _    _
+  ;; Row 2: All pass-through (_)
+  _    _    _    _    _    _    _    _    _    _    _    _    _    _
+  ;; Row 3: Arrows on hjkl, rest pass-through
+  _    _    _    _    _    _    left down up   right _    _    _
+  ;; Row 4: All pass-through (_)
+  _    _    _    _    _    _    _    _    _    _    _    _
+  ;; Row 5: All pass-through (_)
+  _    _    _              del              caps    _)   
